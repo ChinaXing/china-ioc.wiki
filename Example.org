@@ -1,0 +1,16 @@
+#+TITLE: Welcome to the china-ioc wiki!
+#+OPTIONS: toc:2
+
+** An exmaple  
+the following code show an =HelloJavaService= interface and fetch its implementation from the Container.
+#+BEGIN_EXAMPLE
+Properties properties = new Properties();
+// set properties needed for container's property injection.
+...
+String basepackage = this.class.getPackage().getName();
+ChinaIOC ioc = new ChinaIOC(basePackage,properties);
+ioc.initializeContainer();
+// now it's ready to use
+HelloJavaService helloJavaService = ioc.getBeanOfType(HelloJavaService.class);
+helloJavaService.sayHello();
+#+END_EXAMPLE
